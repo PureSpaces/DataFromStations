@@ -4,7 +4,7 @@ import pandas as pd
 import requests
 
 # Secrets & Config
-API_KEY = ""
+API_KEY = os.environ.get("AAI_API_KEY")
 CSV_FILE = "almaty_pm25_data.csv"
 
 TARGET_KEYWORDS = ["№153", "Museum of Arts", "Rahat", "Almağül"]

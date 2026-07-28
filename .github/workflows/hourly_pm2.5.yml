@@ -3,7 +3,7 @@ name: run testing1.py
 on:
   schedule:
     # Runs every hour at minute 55 (change '55' to test a specific minute)
-    - cron: '55 * * * *'
+    - cron: '0 * * * *'
 
 jobs:
   build:

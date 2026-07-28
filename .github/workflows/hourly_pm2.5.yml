@@ -2,8 +2,8 @@ name: Hourly PM2.5 Collector
 
 on:
   schedule:
-    # Runs at minute 17 of every hour (UTC) to avoid top-of-the-hour queue delays
-    - cron: '17 * * * *'
+    # Change '35' to (your current minute + 3 minutes)
+    - cron: '35 * * * *'
   workflow_dispatch: # Allows manual trigger from the GitHub Actions UI
 
 jobs:

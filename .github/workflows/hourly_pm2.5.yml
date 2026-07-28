@@ -2,16 +2,18 @@ name: Hourly PM2.5 Collector
 
 on:
   schedule:
-    # Runs automatically at minute 0 of every hour (UTC)
-    - cron: '0 * * * *'
+    # Runs at minute 17 of every hour (UTC) to avoid top-of-the-hour queue delays
+    - cron: '17 * * * *'
   workflow_dispatch: # Allows manual trigger from the GitHub Actions UI
 
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Explicit write permission to push commits
 
     steps:
-      # 1. Download your repo files into the virtual machine
+      # 1. Download repo files into the virtual machine
       - name: Check out repository
         uses: actions/checkout@v4
 
